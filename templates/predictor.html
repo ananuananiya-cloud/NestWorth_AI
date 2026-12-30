@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NESTWORTH AI | Property Estimator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 15px;
+            background: #0b1120;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+        }
+
+        .wrapper {
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            background: #172238;
+            border: 1px solid #293b57;
+            border-radius: 18px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #2dd4bf;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #94a3b8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #40516c;
+            border-radius: 9px;
+            background: #0b1120;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #0d9488;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f766e;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            background: #123b37;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result h2 {
+            color: #5eead4;
+            font-size: 27px;
+        }
+
+        .error {
+            color: #fca5a5;
+            text-align: center;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <header>
+        <h1>NESTWORTH AI</h1>
+        <p>Smart Property Price Estimator</p>
+    </header>
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Number of Bedrooms</label>
+                <input type="number" name="rooms"
+                       min="0" required>
+            </div>
+
+            <div class="field">
+                <label>Number of Bathrooms</label>
+                <input type="number" name="washrooms"
+                       min="0" required>
+            </div>
+
+            <div class="field">
+                <label>House Area (m²)</label>
+                <input type="number" name="floor_area"
+                       min="0.01" step="any" required>
+            </div>
+
+            <div class="field">
+                <label>Number of Floors</label>
+                <input type="number" name="storeys"
+                       min="1" required>
+            </div>
+
+            <div class="field">
+                <label>Parking Spaces</label>
+                <input type="number" name="car_spaces"
+                       min="0" required>
+            </div>
+
+        </div>
+
+        <button type="submit">
+            ESTIMATE PROPERTY PRICE
+        </button>
+
+    </form>
+
+    {% if estimated_value is not none %}
+    <div class="result">
+        <p>ESTIMATED PROPERTY VALUE</p>
+
+        <h2>
+            {{ "{:,.2f}".format(estimated_value) }} ETB
+        </h2>
+
+        <p>Prediction generated successfully.</p>
+    </div>
+    {% endif %}
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+
+    <footer>
+        NESTWORTH AI | Powered by Machine Learning
+    </footer>
+
+</div>
+
+</body>
+</html>
